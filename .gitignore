@@ -4,5 +4,7 @@ dist/
 .env.*
 !.env.example
 /reference/
+supabase/.temp/
+supabase/.branches/
 .DS_Store
 *.local
