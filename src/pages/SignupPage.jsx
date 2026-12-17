@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowLeft,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -9,7 +10,6 @@ import {
   Lock,
   Mail,
   User,
-  UserPlus,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -107,11 +107,22 @@ export default function SignupPage() {
         }}
       />
 
-      <div className="relative w-full max-w-[460px]">
+      <div className="relative w-full max-w-[460px] space-y-3">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#CBD5E1] hover:text-white transition-colors"
+        >
+          <ArrowLeft size={15} />
+          Back to Talley Shelf
+        </Link>
         <div className="bg-white rounded-[24px] shadow-2xl overflow-hidden border border-[#E5E7EB]/20">
           <div className="bg-[#002848] px-8 py-7 border-b border-[#0A385E] flex flex-col items-center text-center gap-3">
-            <div className="w-12 h-12 rounded-[14px] bg-[#F88800] flex items-center justify-center shadow-md">
-              <UserPlus size={22} className="text-white" />
+            <div className="w-12 h-12 rounded-[14px] bg-white border border-white/20 flex items-center justify-center shadow-md overflow-hidden">
+              <img
+                src="/logo.svg"
+                alt="Talley Shelf logo"
+                className="w-full h-full object-contain scale-125"
+              />
             </div>
             <div>
               <h1 className="text-[22px] font-bold text-white leading-tight">

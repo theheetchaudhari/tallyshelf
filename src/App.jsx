@@ -1,9 +1,23 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
-import { WorkspaceProvider, useWorkspace } from './contexts/WorkspaceContext';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { AuthProvider } from './contexts/AuthContext';
+import { WorkspaceProvider } from './contexts/WorkspaceContext';
 import ProtectedRoute, { PublicOnlyRoute } from './components/auth/ProtectedRoute';
 import AppShell from './layouts/AppShell';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import DemoLayout from './demo/DemoLayout';
+import DemoDashboardPage from './demo/pages/DemoDashboardPage';
+import DemoInventoryPage from './demo/pages/DemoInventoryPage';
+import DemoStockHistoryPage from './demo/pages/DemoStockHistoryPage';
+import DemoCustomersPage from './demo/pages/DemoCustomersPage';
+import DemoInvoicesPage from './demo/pages/DemoInvoicesPage';
+import DemoInvoiceDetailPage from './demo/pages/DemoInvoiceDetailPage';
+import DemoDesignStudioPage from './demo/pages/DemoDesignStudioPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import OnboardingWorkspacePage from './pages/OnboardingWorkspacePage';
@@ -18,91 +32,101 @@ import InvoiceEditorPage from './pages/InvoiceEditorPage';
 import InvoiceDetailPage from './pages/InvoiceDetailPage';
 import InvoiceDesignStudioPage from './pages/InvoiceDesignStudioPage';
 
-function RootRedirect() {
-  const { user, loading: authLoading } = useAuth();
-  const { workspaces, loading: workspaceLoading } = useWorkspace();
+function ScrollToTopOnNavigate() {
+  const { pathname, hash } = useLocation();
 
-  if (authLoading || (user && workspaceLoading)) {
-    return (
-      <div className="min-h-screen bg-[#F1F5F9] flex flex-col items-center justify-center gap-3">
-        <Loader2 size={32} className="animate-spin text-[#009898]" />
-        <p className="text-[13px] font-medium text-[#64748B]">Loading Talley Shelf…</p>
-      </div>
-    );
-  }
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return (
-    <Navigate
-      to={workspaces.length > 0 ? '/app' : '/onboarding/workspace'}
-      replace
-    />
-  );
+  return null;
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <WorkspaceProvider>
-          <Routes>
-            <Route path="/" element={<RootRedirect />} />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTopOnNavigate />
+        <AuthProvider>
+          <WorkspaceProvider>
+            <Routes>
+              {/* Public Website Routes */}
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+              <Route path="/terms" element={<TermsOfServicePage />} />
+              <Route path="/terms-of-service" element={<Navigate to="/terms" replace />} />
 
-            <Route
-              path="/login"
-              element={
-                <PublicOnlyRoute>
-                  <LoginPage />
-                </PublicOnlyRoute>
-              }
-            />
-            <Route
-              path="/signup"
-              element={
-                <PublicOnlyRoute>
-                  <SignupPage />
-                </PublicOnlyRoute>
-              }
-            />
+              {/* Isolated Interactive Product Demo */}
+              <Route path="/demo" element={<DemoLayout />}>
+                <Route index element={<DemoDashboardPage />} />
+                <Route path="inventory" element={<DemoInventoryPage />} />
+                <Route path="stock-history" element={<DemoStockHistoryPage />} />
+                <Route path="customers" element={<DemoCustomersPage />} />
+                <Route path="invoices" element={<DemoInvoicesPage />} />
+                <Route path="invoices/:id" element={<DemoInvoiceDetailPage />} />
+                <Route path="design-studio" element={<DemoDesignStudioPage />} />
+              </Route>
 
-            <Route
-              path="/onboarding/workspace"
-              element={
-                <ProtectedRoute requireWorkspace={false}>
-                  <OnboardingWorkspacePage />
-                </ProtectedRoute>
-              }
-            />
+              {/* Auth Routes */}
+              <Route
+                path="/login"
+                element={
+                  <PublicOnlyRoute>
+                    <LoginPage />
+                  </PublicOnlyRoute>
+                }
+              />
+              <Route
+                path="/signup"
+                element={
+                  <PublicOnlyRoute>
+                    <SignupPage />
+                  </PublicOnlyRoute>
+                }
+              />
 
-            <Route
-              path="/app"
-              element={
-                <ProtectedRoute>
-                  <AppShell />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<DashboardPage />} />
-              <Route path="settings" element={<WorkspaceSettingsPage />} />
-              <Route path="products" element={<ProductsPage />} />
-              <Route path="inventory" element={<InventoryPage />} />
-              <Route path="stock-history" element={<StockHistoryPage />} />
-              <Route path="customers" element={<CustomersPage />} />
-              <Route path="invoices" element={<InvoicesPage />} />
-              <Route path="invoices/new" element={<InvoiceEditorPage />} />
-              <Route path="invoices/design" element={<Navigate to="/app/design-studio" replace />} />
-              <Route path="invoices/:id/edit" element={<InvoiceEditorPage />} />
-              <Route path="invoices/:id" element={<InvoiceDetailPage />} />
-              <Route path="design-studio" element={<InvoiceDesignStudioPage />} />
-            </Route>
+              <Route
+                path="/onboarding/workspace"
+                element={
+                  <ProtectedRoute requireWorkspace={false}>
+                    <OnboardingWorkspacePage />
+                  </ProtectedRoute>
+                }
+              />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </WorkspaceProvider>
-      </AuthProvider>
-    </BrowserRouter>
+              {/* Authenticated Application Routes */}
+              <Route
+                path="/app"
+                element={
+                  <ProtectedRoute>
+                    <AppShell />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<DashboardPage />} />
+                <Route path="settings" element={<WorkspaceSettingsPage />} />
+                <Route path="products" element={<ProductsPage />} />
+                <Route path="inventory" element={<InventoryPage />} />
+                <Route path="stock-history" element={<StockHistoryPage />} />
+                <Route path="customers" element={<CustomersPage />} />
+                <Route path="invoices" element={<InvoicesPage />} />
+                <Route path="invoices/new" element={<InvoiceEditorPage />} />
+                <Route path="invoices/design" element={<Navigate to="/app/design-studio" replace />} />
+                <Route path="invoices/:id/edit" element={<InvoiceEditorPage />} />
+                <Route path="invoices/:id" element={<InvoiceDetailPage />} />
+                <Route path="design-studio" element={<InvoiceDesignStudioPage />} />
+              </Route>
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </WorkspaceProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

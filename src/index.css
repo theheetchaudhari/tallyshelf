@@ -7,8 +7,18 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply antialiased text-[#111827] bg-[#F1F5F9] font-sans;
+    @apply antialiased text-[#111827] bg-[#F8FAFC] font-sans;
   }
 
   h1, h2, h3, h4 {

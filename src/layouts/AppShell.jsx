@@ -122,8 +122,12 @@ function SidebarContent({ onNavigate }) {
       <div className="px-5 pt-6 pb-5 border-b border-[#0A385E]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-[10px] bg-[#009898] flex items-center justify-center shrink-0 shadow-sm">
-              <span className="text-[14px] font-bold text-white tracking-tight">TS</span>
+            <div className="w-9 h-9 rounded-[10px] bg-white border border-white/20 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+              <img
+                src="/logo.svg"
+                alt="Talley Shelf logo"
+                className="w-full h-full object-contain scale-125"
+              />
             </div>
             <div className="min-w-0">
               <p className="text-[14px] font-bold text-white leading-tight truncate">
