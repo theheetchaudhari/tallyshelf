@@ -530,30 +530,30 @@ export default function AppShell({ children, pageTitle }) {
           className="no-print sticky top-0 z-30 h-[64px] px-4 sm:px-6 bg-white border-b border-[#E5E7EB] flex items-center justify-between gap-3"
         >
           {/* Left: Mobile toggle + Page title + Business Switcher */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               id="app-mobile-menu-btn"
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-[10px] text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#002848] transition-colors"
+              className="lg:hidden p-2 rounded-[10px] text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#002848] transition-colors shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu size={20} />
             </button>
 
-            <div className="hidden md:block pr-3 border-r border-[#E5E7EB]">
-              <h1 className="text-[16px] font-bold text-[#002848] leading-tight whitespace-nowrap">
+            <div className="hidden md:block pr-3 border-r border-[#E5E7EB] min-w-0 max-w-[180px] xl:max-w-[240px]">
+              <h1 className="text-[15px] xl:text-[16px] font-bold text-[#002848] leading-tight truncate">
                 {resolvedTitle}
               </h1>
             </div>
 
             {/* Workspace Switcher Dropdown */}
-            <div className="relative" ref={switcherRef}>
+            <div className="relative min-w-0" ref={switcherRef}>
               <button
                 id="workspace-switcher-btn"
                 type="button"
                 onClick={() => setSwitcherOpen((prev) => !prev)}
-                className="flex items-center gap-2.5 px-3 py-1.5 rounded-[12px] border border-[#E5E7EB] bg-[#F8FAFC] hover:bg-[#F1F5F9] text-left transition-colors max-w-[240px] sm:max-w-[280px]"
+                className="flex items-center gap-2.5 px-3 py-1.5 rounded-[12px] border border-[#E5E7EB] bg-[#F8FAFC] hover:bg-[#F1F5F9] text-left transition-colors w-full max-w-[210px] xl:max-w-[260px]"
                 aria-expanded={switcherOpen}
                 aria-haspopup="listbox"
               >
@@ -638,7 +638,7 @@ export default function AppShell({ children, pageTitle }) {
             {activeRole && (
               <span
                 id="active-role-badge"
-                className={`hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold capitalize ${getRoleBadgeClass(
+                className={`hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold capitalize shrink-0 ${getRoleBadgeClass(
                   activeRole
                 )}`}
               >
