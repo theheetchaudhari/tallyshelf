@@ -43,6 +43,10 @@
     display: none !important;
   }
 
+  .invoice-print-grid {
+    display: block !important;
+  }
+
   .invoice-print-shell {
     display: block !important;
     padding: 0 !important;
