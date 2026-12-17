@@ -85,7 +85,7 @@ function SummaryCard({
   );
 }
 
-function ProductThumb({ src, name }) {
+function ProductThumb({ src, name, sizeClass = 'w-11 h-11' }) {
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -98,22 +98,24 @@ function ProductThumb({ src, name }) {
         src={src}
         alt={name}
         onError={() => setImgError(true)}
-        className="w-11 h-11 rounded-[10px] object-cover border border-[#E5E7EB] bg-[#F8FAFC] shrink-0"
+        className={`${sizeClass} rounded-[10px] object-cover border border-[#E5E7EB] bg-[#F8FAFC] shrink-0`}
       />
     );
   }
 
   return (
-    <div className="w-11 h-11 rounded-[10px] bg-[#F1F5F9] border border-[#E5E7EB] flex items-center justify-center shrink-0">
+    <div className={`${sizeClass} rounded-[10px] bg-[#F1F5F9] border border-[#E5E7EB] flex items-center justify-center shrink-0`}>
       <Package size={18} className="text-[#94A3B8]" />
     </div>
   );
 }
 
-function StockStatusBadge({ status }) {
+function StockStatusBadge({ status, compact = false }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${status.badgeClass}`}
+      className={`inline-flex items-center gap-1.5 font-semibold rounded-full whitespace-nowrap ${
+        compact ? 'text-[11px] px-2 py-0.5' : 'text-[11px] sm:text-[12px] px-2.5 py-1'
+      } ${status.badgeClass}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${status.dotClass}`} />
       {status.label}
@@ -121,7 +123,7 @@ function StockStatusBadge({ status }) {
   );
 }
 
-function PriceDisplay({ value, currencyCode, currencyLocale, suffix = '' }) {
+function PriceDisplay({ value, currencyCode, currencyLocale, suffix = '', compact = false }) {
   const formatted = formatCurrency(value, currencyCode, currencyLocale);
   if (formatted === null) {
     return (
@@ -131,14 +133,18 @@ function PriceDisplay({ value, currencyCode, currencyLocale, suffix = '' }) {
     );
   }
   return (
-    <span className="text-[13px] font-semibold text-[#002848] tabular-nums whitespace-nowrap">
+    <span
+      className={`${
+        compact ? 'text-[12px]' : 'text-[13px]'
+      } font-semibold text-[#002848] tabular-nums whitespace-nowrap`}
+    >
       {formatted}
       {suffix && <span className="text-[11px] font-normal text-[#64748B]">{suffix}</span>}
     </span>
   );
 }
 
-function ValueDisplay({ value, currencyCode, currencyLocale }) {
+function ValueDisplay({ value, currencyCode, currencyLocale, compact = false }) {
   const formatted = formatCurrency(value, currencyCode, currencyLocale);
   if (formatted === null) {
     return (
@@ -148,7 +154,11 @@ function ValueDisplay({ value, currencyCode, currencyLocale }) {
     );
   }
   return (
-    <span className="text-[13px] font-bold text-[#002848] tabular-nums whitespace-nowrap">
+    <span
+      className={`${
+        compact ? 'text-[12px]' : 'text-[13px]'
+      } font-bold text-[#002848] tabular-nums whitespace-nowrap`}
+    >
       {formatted}
     </span>
   );
@@ -968,25 +978,25 @@ export default function InventoryPage() {
               <table id="inventory-table" className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#F8FAFC] border-b border-[#E5E7EB]">
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-3 xl:px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                       Product &amp; SKU
                     </th>
-                    <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-2 xl:px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] leading-tight">
                       Stock &amp; Min
                     </th>
-                    <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-2 xl:px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] leading-tight">
                       Unit Prices
                     </th>
-                    <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-2 xl:px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] leading-tight">
                       Purchase Value
                     </th>
-                    <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-2 xl:px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] leading-tight">
                       Potential Sales
                     </th>
-                    <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-2 xl:px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                       Status
                     </th>
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] text-right">
+                    <th className="px-3 xl:px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] text-right">
                       Actions
                     </th>
                   </tr>
@@ -998,14 +1008,18 @@ export default function InventoryPage() {
                       id={`inventory-row-${item.id}`}
                       className="hover:bg-[#F8FAFC] transition-colors border-b border-[#F1F5F9] last:border-b-0"
                     >
-                      <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <ProductThumb src={item.signed_image_url} name={item.name} />
+                      <td className="px-3 xl:px-4 py-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <ProductThumb
+                            src={item.signed_image_url}
+                            name={item.name}
+                            sizeClass="w-9 h-9 xl:w-10 xl:h-10"
+                          />
                           <div className="min-w-0">
                             <button
                               type="button"
                               onClick={() => setDetailProduct(item)}
-                              className="text-left text-[13px] font-semibold text-[#002848] hover:text-[#009898] transition-colors truncate max-w-[190px] block"
+                              className="text-left text-[13px] font-semibold text-[#002848] hover:text-[#009898] transition-colors truncate max-w-[140px] xl:max-w-[165px] block"
                             >
                               {item.name}
                             </button>
@@ -1014,7 +1028,7 @@ export default function InventoryPage() {
                                 {item.sku}
                               </span>
                               {item.category_name && (
-                                <span className="text-[11px] font-medium text-[#007A7A] bg-[#E6F7F7] px-1.5 py-0.5 rounded-full">
+                                <span className="text-[11px] font-medium text-[#007A7A] bg-[#E6F7F7] px-1.5 py-0.5 rounded-full truncate max-w-[110px]">
                                   {item.category_name}
                                 </span>
                               )}
@@ -1023,86 +1037,92 @@ export default function InventoryPage() {
                         </div>
                       </td>
 
-                      <td className="px-3 py-3.5">
+                      <td className="px-2 xl:px-2.5 py-3">
                         <div className="flex flex-col gap-1">
                           <div className="whitespace-nowrap">
-                            <span className="text-[15px] font-bold text-[#002848] tabular-nums">
+                            <span className="text-[14px] font-bold text-[#002848] tabular-nums">
                               {formatQuantity(item.quantity, '', currencyLocale)}
                             </span>
-                            <span className="ml-1 text-[12px] text-[#64748B]">{item.stock_unit}</span>
+                            <span className="ml-1 text-[11.5px] text-[#64748B]">{item.stock_unit}</span>
                           </div>
                           {canEditThreshold ? (
                             <button
                               id={`threshold-btn-${item.id}`}
                               type="button"
                               onClick={() => setThresholdProduct(item)}
-                              className="inline-flex items-center gap-1 self-start text-[11px] font-semibold text-[#64748B] hover:text-[#002848] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-2 py-0.5 rounded-[6px] transition-colors tabular-nums"
+                              className="inline-flex items-center gap-1 self-start text-[11px] font-semibold text-[#64748B] hover:text-[#002848] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-2 py-0.5 rounded-[6px] transition-colors tabular-nums whitespace-nowrap"
                               title="Configure low-stock threshold"
                             >
                               <span>Min: {formatQuantity(item.low_stock_threshold, '', currencyLocale)}</span>
-                              <BellRing size={11} className="text-[#009898]" />
+                              <BellRing size={11} className="text-[#009898] shrink-0" />
                             </button>
                           ) : (
-                            <span className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-[#64748B] tabular-nums">
+                            <span className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-[#64748B] tabular-nums whitespace-nowrap">
                               Min: {formatQuantity(item.low_stock_threshold, '', currencyLocale)}
                             </span>
                           )}
                         </div>
                       </td>
 
-                      <td className="px-3 py-3.5">
+                      <td className="px-2 xl:px-2.5 py-3">
                         <div className="space-y-1">
                           <div className="flex items-center gap-1">
-                            <span className="text-[11px] text-[#64748B] w-7">Buy:</span>
+                            <span className="text-[11px] text-[#64748B] w-6 shrink-0">Buy:</span>
                             <PriceDisplay
                               value={item.purchase_price}
                               currencyCode={currencyCode}
                               currencyLocale={currencyLocale}
                               suffix={`/${item.stock_unit}`}
+                              compact
                             />
                           </div>
                           <div className="flex items-center gap-1">
-                            <span className="text-[11px] text-[#64748B] w-7">Sell:</span>
+                            <span className="text-[11px] text-[#64748B] w-6 shrink-0">Sell:</span>
                             <PriceDisplay
                               value={item.price}
                               currencyCode={currencyCode}
                               currencyLocale={currencyLocale}
                               suffix={`/${item.stock_unit}`}
+                              compact
                             />
                           </div>
                         </div>
                       </td>
 
-                      <td className="px-3 py-3.5">
+                      <td className="px-2 xl:px-2.5 py-3">
                         <ValueDisplay
                           value={item.stockPurchaseValue}
                           currencyCode={currencyCode}
                           currencyLocale={currencyLocale}
+                          compact
                         />
                       </td>
 
-                      <td className="px-3 py-3.5">
+                      <td className="px-2 xl:px-2.5 py-3">
                         <ValueDisplay
                           value={item.potentialSalesValue}
                           currencyCode={currencyCode}
                           currencyLocale={currencyLocale}
+                          compact
                         />
                       </td>
 
-                      <td className="px-3 py-3.5">
-                        <StockStatusBadge status={item.stockStatus} />
+                      <td className="px-2 xl:px-2.5 py-3">
+                        <StockStatusBadge status={item.stockStatus} compact />
                       </td>
 
-                      <td className="px-4 py-3.5">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="px-3 xl:px-4 py-3">
+                        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                           <button
                             id={`stock-detail-btn-${item.id}`}
                             type="button"
                             onClick={() => setDetailProduct(item)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] text-[12px] font-semibold bg-white text-[#002848] border border-[#E5E7EB] hover:bg-[#F1F5F9]"
+                            title="View product details"
+                            aria-label={`View details for ${item.name}`}
+                            className="inline-flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-[10px] text-[12px] font-semibold bg-white text-[#002848] border border-[#E5E7EB] hover:bg-[#F1F5F9]"
                           >
-                            <Eye size={12} />
-                            Details
+                            <Eye size={13} />
+                            <span className="hidden 2xl:inline">Details</span>
                           </button>
                           <button
                             id={`stock-in-btn-${item.id}`}
