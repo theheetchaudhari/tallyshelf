@@ -16,7 +16,7 @@ Inspected workspace root `f:\tallyshelf`:
 | **Supabase Integration** | `@supabase/supabase-js` `2.120.1`, `supabase` CLI `3.7.0` (devDependency), `src/lib/supabase.js`, `supabase/config.jsonc` (`project_id: "tallyshelf"`, Postgres 17) | Linked project metadata exists under `supabase/.temp/`. `supabase/migrations/` is currently empty. |
 | **Routing & Pages** | `src/App.jsx` renders `/` -> `src/pages/WelcomePage.jsx` with catch-all redirect to `/` | Placeholder foundation landing page; no auth routes, workspace routes, or protected layouts exist yet. |
 | **Directories** | `src/{assets,components,hooks,layouts,lib,pages,services,utils}`, `docs/`, `infrastructure/`, `supabase/` | Most `src/` subdirectories are empty scaffolds ready for Phase 1.5+. |
-| **Git & Ignore Rules** | Single baseline commit `07224c6`; `.gitignore` excludes `node_modules/`, `dist/`, `.env`, `.env.*` (except `.env.example`), `/reference/`, `supabase/.temp/`, `supabase/.branches/`, `*.local` | Part 1.2 setup changes are present in the working tree; `.env.local` is safely ignored. |
+| **Git & Ignore Rules** | Baseline `07224c6`, Part 1.1 `c7567fa`, Part 1.2 `4a3a607`; `.gitignore` excludes `node_modules/`, `dist/`, `.env`, `.env.*` (except `.env.example`), `/reference/`, `supabase/.temp/`, `supabase/.branches/`, `*.local` | `.env.local` and `reference/` are verified ignored; `supabase/migrations/` is empty pending Part 1.3 approval. |
 
 ---
 
@@ -70,6 +70,7 @@ The `reference/` directory contains extracted SQL migrations, service modules, R
   - Payments (`record_invoice_payment`) append to `invoice_payments`, reject overpayments (`amount_received + amount > total_amount`), and update `payment_status` (`unpaid` / `partial` / `paid`).
   - Cancellation (`cancel_invoice`) requires non-blank reason + explicit restore confirmation and restores stock via `invoice_cancellation` movements even if a product was subsequently archived.
 - **Immutability Enforcement:** Triggers (`enforce_invoice_immutability`, `enforce_invoice_items_immutability`, `prevent_invoice_ledger_mutation`) block direct table tampering outside trusted `SECURITY DEFINER` RPCs.
+- **Calculation & Shared UI Utilities (`invoiceCalculations.js`, `shared/CustomSelect.jsx`, `shared/CustomDatePicker.jsx`):** Deterministic money rounding (`roundMoney`), line/overall discount calculation, dashboard KPI aggregation, monthly sales summaries, theme presets, and custom dropdown/date picker controls.
 - **Print/PDF Output (`shared/index.css`, `InvoiceA4Preview.jsx`):** Browser-native `window.print()` with `@page { size: A4 portrait; }`, `ResizeObserver` viewport scaling reset in `@media print`, and `thead` repeat across pages.
 
 ---
@@ -84,6 +85,6 @@ The reference implementation cannot be copied directly into Talley Shelf because
 4. **No Self-Serve Sign-Up or Workspace Onboarding:** Reference assumes an out-of-band seeded admin in `profiles`. Talley Shelf requires user registration, `user_profiles`, business workspace creation, and `business_memberships`.
 5. **E-Commerce Storefront Couplings:** Reference includes `anon` catalog access on `products` and storefront `customers` / `customer_addresses` auth triggers tied to `auth.users`. Talley Shelf is a multi-business operations platform where customer directories belong to each business workspace (`business_id`), not global storefront auth accounts.
 6. **Missing Product Categories & Business Settings Separation:** Reference `products` has no category taxonomy (`product_categories`), and `business_profiles` mixes legal/invoice identity with operational preferences that belong in dedicated `business_settings` or clean workspace configuration.
-7. **Hardcoded Tax Lock & Indian FY Assumption:** Reference forces `tax_amount = 0` via hardcoded entity checks (`gst_enabled = false`) and hardcodes `'26-27'` Indian FY regex (`^[0-9]{2}-[0-9]{2}$`). Talley Shelf should generalize business tax/currency/FY settings cleanly without Shivaay-specific rules.
+7. **Hardcoded Tax Lock & Indian FY Assumption:** Reference forces `tax_amount = 0` via hardcoded entity checks (`gst_enabled = false`) and enforces a two-digit Indian Apr–Mar financial year (`get_indian_financial_year()`, `CHECK (financial_year ~ '^[0-9]{2}-[0-9]{2}$')`). Talley Shelf should generalize business tax/currency/FY settings cleanly without Shivaay-specific rules.
 8. **Auth Session & Lifecycle Hardening Needed:** Reference `AdminProtectedRoute` checks `getSession()` once on mount without subscribing to `supabase.auth.onAuthStateChange`, which can leave stale UI state on token expiry or multi-tab sign-out.
 9. **Missing Automated Verification:** Reference has no test suite (`package.json` only has `lint` and `build`). Talley Shelf needs explicit SQL/integration verification for RLS tenant isolation, auth, and transactional invariants.

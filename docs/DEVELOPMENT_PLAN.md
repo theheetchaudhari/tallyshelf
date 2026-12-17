@@ -7,19 +7,21 @@
 
 ## Phase 1 — Foundation, Database & Business Workspaces
 
-### Part 1.1 — Reference Audit & Mapping *(Current Part)*
-- **Status:** In Progress -> Completing now.
+### Part 1.1 — Reference Audit & Mapping
+- **Status:** Completed (`c7567fa`).
 - **Deliverables:**
   - [REFERENCE_AUDIT.md](file:///f:/tallyshelf/docs/REFERENCE_AUDIT.md) — Full audit of `reference/` migrations, auth, inventory, invoicing, design studio, and current project state.
   - [IMPLEMENTATION_MAPPING.md](file:///f:/tallyshelf/docs/IMPLEMENTATION_MAPPING.md) — Mapping of reference patterns to multi-business (`business_id`) Talley Shelf architecture and security controls.
   - [DEVELOPMENT_PLAN.md](file:///f:/tallyshelf/docs/DEVELOPMENT_PLAN.md) — Phased execution plan.
-- **Commit:** `docs: audit reference implementation for Talley Shelf`
+- **Commit:** `c7567fa` — `docs: audit reference implementation for Talley Shelf`
 
 ### Part 1.2 — Supabase Connection & CLI
-- **Status:** Completed.
+- **Status:** Completed (`4a3a607`).
 - **Summary:** `@supabase/supabase-js` and `supabase` CLI installed, `src/lib/supabase.js` configured, `supabase/` initialized and linked to hosted project, `.gitignore` updated.
+- **Commit:** `4a3a607` — `chore(supabase): configure hosted project integration`
 
-### Part 1.3 — Database Architecture Design *(Next — Requires Review Before Migrations)*
+### Part 1.3 — Database Architecture Design *(Current Part — Requires Approval Before Migrations)*
+- **Status:** In Progress — Architecture specification prepared for review.
 - **Goal:** Design the complete multi-business relational schema before writing SQL migrations.
 - **Core Tables to Model:**
   1. `user_profiles` (1:1 with `auth.users`)
@@ -46,7 +48,7 @@
 - **Tasks:**
   - Create ordered migrations: extensions/helpers -> core identity & workspaces -> catalog & inventory -> customers, themes & invoicing -> storage buckets & policies.
   - Enforce RLS on all tables using `business_id` membership helpers.
-  - Implement hardened `SECURITY DEFINER` RPCs (`create_business_workspace`, `record_inventory_movement`, `update_low_stock_threshold`, `archive_product`, `save_invoice_draft`, `issue_invoice`, `record_invoice_payment`, `cancel_invoice`, `delete_invoice_draft`, `set_default_invoice_theme`, `update_business_settings`).
+  - Implement hardened `SECURITY DEFINER` RPCs (`create_business_workspace`, `update_business`, `update_business_settings`, `record_inventory_movement`, `update_low_stock_threshold`, `archive_product`, `save_invoice_draft`, `issue_invoice`, `record_invoice_payment`, `cancel_invoice`, `delete_invoice_draft`, `set_default_invoice_theme`).
   - Apply migrations to the linked hosted Supabase project (`supabase db push`).
   - Verify tenant isolation (User A cannot read/mutate Business B rows or cross-link IDs), append-only triggers, negative-stock prevention, and sequence atomicity.
 - **Commit:** `feat(database): establish secure business schema`
@@ -81,6 +83,6 @@
 
 - **Language:** JavaScript and JSX only (no TypeScript).
 - **Infrastructure:** Hosted Supabase only for this phase (no Docker, no AWS).
-- **Dependencies:** Keep packages minimal; avoid unnecessary libraries.
+- **Dependencies:** Keep packages minimal; avoid unnecessary libraries (`framer-motion` from `reference/` is deferred unless explicitly needed in Phase 2/3).
 - **Isolation:** Do not modify `reference/`, do not execute Shivaay Enterprises migrations, and do not copy production data.
 - **Git Discipline:** One meaningful commit per completed part; never commit `.env.local` or secrets; keep `/reference/` git-ignored; push only when Phase 1 is complete.
