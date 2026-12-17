@@ -362,8 +362,8 @@ test('workspaceService RPC wrappers send expected parameters and filter by userI
     fnName: 'manage_business_membership',
     args: {
       p_business_id: 'biz-new',
-      p_action: 'invite',
-      p_email: 'staff@example.com',
+      p_action: 'add_by_email',
+      p_target_email: 'staff@example.com',
       p_role: 'staff',
     },
   });

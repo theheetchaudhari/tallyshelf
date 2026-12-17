@@ -357,7 +357,8 @@ export async function manageBusinessMembership(paramsOrBusinessId, maybePayload)
       : { ...(paramsOrBusinessId || {}) };
 
   const businessId = params.p_business_id ?? params.businessId ?? params.business_id;
-  const action = params.p_action ?? params.action;
+  const rawAction = params.p_action ?? params.action;
+  const action = rawAction === 'invite' ? 'add_by_email' : rawAction;
 
   if (!businessId || !action) {
     throw new Error('Business ID and membership action are required.');
@@ -368,22 +369,19 @@ export async function manageBusinessMembership(paramsOrBusinessId, maybePayload)
     p_action: action,
   };
 
-  const userId = params.p_user_id ?? params.userId ?? params.user_id;
-  const email = params.p_email ?? params.email;
+  const userId =
+    params.p_target_user_id ?? params.p_user_id ?? params.userId ?? params.user_id;
+  const email = params.p_target_email ?? params.p_email ?? params.email;
   const role = params.p_role ?? params.role;
-  const status = params.p_status ?? params.status;
 
   if (userId !== undefined && userId !== null && userId !== '') {
-    rpcArgs.p_user_id = userId;
+    rpcArgs.p_target_user_id = userId;
   }
   if (email !== undefined && email !== null && String(email).trim() !== '') {
-    rpcArgs.p_email = String(email).trim().toLowerCase();
+    rpcArgs.p_target_email = String(email).trim().toLowerCase();
   }
   if (role !== undefined && role !== null && role !== '') {
     rpcArgs.p_role = role;
-  }
-  if (status !== undefined && status !== null && status !== '') {
-    rpcArgs.p_status = status;
   }
 
   const { data, error } = await supabase.rpc('manage_business_membership', rpcArgs);
