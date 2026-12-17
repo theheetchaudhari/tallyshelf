@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   Plus,
+  Palette,
   Users,
   Search,
   RefreshCw,
@@ -226,6 +227,15 @@ export default function InvoicesPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            id="invoices-design-studio-btn"
+            type="button"
+            onClick={() => navigate('/app/design-studio')}
+            className="min-h-[40px] sm:min-h-[44px] inline-flex items-center gap-1.5 bg-white text-[#002848] border border-[#E5E7EB] px-3 sm:px-4 py-2 rounded-[12px] text-[13px] font-semibold hover:bg-[#F8FAFC] transition-colors"
+          >
+            <Palette size={15} className="text-[#009898]" />
+            <span>Design Studio</span>
+          </button>
           <button
             id="invoices-customers-btn"
             type="button"

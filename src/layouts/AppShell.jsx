@@ -12,6 +12,7 @@ import {
   LogOut,
   Menu,
   Package,
+  Palette,
   Plus,
   Settings,
   Users,
@@ -60,6 +61,12 @@ const NAV_ITEMS = [
     icon: FileText,
   },
   {
+    id: 'nav-design-studio',
+    label: 'Design Studio',
+    to: '/app/design-studio',
+    icon: Palette,
+  },
+  {
     id: 'nav-settings',
     label: 'Workspace Settings',
     to: '/app/settings',
@@ -68,6 +75,8 @@ const NAV_ITEMS = [
 ];
 
 const ROUTE_TITLES = [
+  { prefix: '/app/design-studio', title: 'Invoice Design Studio' },
+  { prefix: '/app/invoices/design', title: 'Invoice Design Studio' },
   { prefix: '/app/invoices/new', title: 'New Invoice' },
   { prefix: '/app/invoices', title: 'Invoices' },
   { prefix: '/app/products', title: 'Products' },

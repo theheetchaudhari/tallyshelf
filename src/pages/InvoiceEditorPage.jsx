@@ -905,12 +905,21 @@ export default function InvoiceEditorPage() {
                 />
               </div>
               <div>
-                <label
-                  htmlFor="editor-theme-select"
-                  className="block text-[12px] font-semibold text-[#111827] mb-1"
-                >
-                  Invoice Design Template
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label
+                    htmlFor="editor-theme-select"
+                    className="block text-[12px] font-semibold text-[#111827]"
+                  >
+                    Invoice Design Template
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/app/design-studio')}
+                    className="text-[11px] font-semibold text-[#009898] hover:underline"
+                  >
+                    Customize in Studio
+                  </button>
+                </div>
                 <select
                   id="editor-theme-select"
                   value={selectedTheme?.id || ''}

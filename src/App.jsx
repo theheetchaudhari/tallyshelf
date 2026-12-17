@@ -16,6 +16,7 @@ import CustomersPage from './pages/CustomersPage';
 import InvoicesPage from './pages/InvoicesPage';
 import InvoiceEditorPage from './pages/InvoiceEditorPage';
 import InvoiceDetailPage from './pages/InvoiceDetailPage';
+import InvoiceDesignStudioPage from './pages/InvoiceDesignStudioPage';
 
 function RootRedirect() {
   const { user, loading: authLoading } = useAuth();
@@ -92,8 +93,10 @@ export default function App() {
               <Route path="customers" element={<CustomersPage />} />
               <Route path="invoices" element={<InvoicesPage />} />
               <Route path="invoices/new" element={<InvoiceEditorPage />} />
+              <Route path="invoices/design" element={<Navigate to="/app/design-studio" replace />} />
               <Route path="invoices/:id/edit" element={<InvoiceEditorPage />} />
               <Route path="invoices/:id" element={<InvoiceDetailPage />} />
+              <Route path="design-studio" element={<InvoiceDesignStudioPage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
