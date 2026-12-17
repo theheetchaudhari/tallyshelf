@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   FONT_FAMILY_OPTIONS,
+  INVOICE_STATUS_META,
+  PAYMENT_STATUS_META,
   formatMoney,
   formatQty,
   formatDateIN,
@@ -180,6 +182,11 @@ export default function InvoiceA4Preview({
 
   const isDraft = invoice?.status === 'draft';
   const isCancelled = invoice?.status === 'cancelled';
+  const statusPillMeta = isCancelled
+    ? INVOICE_STATUS_META.cancelled
+    : isDraft
+    ? INVOICE_STATUS_META.draft
+    : PAYMENT_STATUS_META[invoice?.payment_status] || PAYMENT_STATUS_META.unpaid;
 
   const taxLabel = biz.tax_label || 'GST';
   const sellerTaxId = biz.tax_id || biz.gstin || '';
@@ -592,16 +599,11 @@ export default function InvoiceA4Preview({
                   )}
                   <div className="flex items-center justify-between gap-2">
                     <span style={{ color: mutedColor }}>Status:</span>
-                    <span className="font-bold uppercase text-[11px]">
-                      {isCancelled
-                        ? 'Cancelled'
-                        : isDraft
-                        ? 'Draft'
-                        : invoice?.payment_status === 'paid'
-                        ? 'Paid'
-                        : invoice?.payment_status === 'partial'
-                        ? 'Partially Paid'
-                        : 'Unpaid'}
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${statusPillMeta.badgeClass}`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${statusPillMeta.dotClass}`} />
+                      {statusPillMeta.label}
                     </span>
                   </div>
                 </div>

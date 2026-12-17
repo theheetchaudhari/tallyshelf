@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Printer,
+  Download,
+  Trash2,
   Pencil,
   IndianRupee,
   Wallet,
@@ -28,7 +30,8 @@ import {
   formatDateIN,
   formatDateTimeIN,
 } from '../utils/invoiceCalculations';
-import { fetchInvoiceDetail } from '../services/invoiceService';
+import { fetchInvoiceDetail, deleteInvoiceDraft } from '../services/invoiceService';
+import { downloadInvoicePdf } from '../utils/invoicePdfExport';
 
 const AUDIT_LABELS = {
   draft_created: 'Draft Created',
@@ -53,10 +56,14 @@ export default function InvoiceDetailPage() {
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [actionError, setActionError] = useState(null);
   const [toast, setToast] = useState(null);
 
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [showDeleteDraftModal, setShowDeleteDraftModal] = useState(false);
+  const [deletingDraft, setDeletingDraft] = useState(false);
 
   const loadDetail = useCallback(async () => {
     if (!activeBusinessId || !id) {
@@ -116,6 +123,42 @@ export default function InvoiceDetailPage() {
     await loadDetail();
   };
 
+  const handleDownloadPdf = async () => {
+    if (!invoice || downloadingPdf) return;
+    setDownloadingPdf(true);
+    setActionError(null);
+    try {
+      const result = await downloadInvoicePdf({
+        invoice,
+        items,
+        business: invoice.business_snapshot || activeBusiness,
+        settings: activeSettings,
+        theme: invoice.theme_snapshot || detail?.theme,
+      });
+      setToast(`Downloaded ${result.filename}`);
+    } catch (err) {
+      setActionError(err.message || 'Failed to generate invoice PDF.');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
+  const handleDeleteDraft = async () => {
+    if (!invoice || invoice.status !== 'draft' || deletingDraft) return;
+    setDeletingDraft(true);
+    setActionError(null);
+    try {
+      await deleteInvoiceDraft(activeBusinessId, invoice.id);
+      setShowDeleteDraftModal(false);
+      navigate('/app/invoices', { replace: true });
+    } catch (err) {
+      setActionError(err.message || 'Failed to delete draft invoice.');
+      setShowDeleteDraftModal(false);
+    } finally {
+      setDeletingDraft(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       {/* Toolbar (hidden in print) */}
@@ -164,14 +207,25 @@ export default function InvoiceDetailPage() {
         {invoice && (
           <div className="flex flex-wrap items-center gap-2">
             {invoice.status === 'draft' && canManage && (
-              <button
-                type="button"
-                onClick={() => navigate(`/app/invoices/${invoice.id}/edit`)}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[#002848] hover:bg-[#002040] text-white text-[13px] font-semibold transition-colors"
-              >
-                <Pencil size={15} />
-                Edit / Issue Draft
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/app/invoices/${invoice.id}/edit`)}
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[#002848] hover:bg-[#002040] text-white text-[13px] font-semibold transition-colors"
+                >
+                  <Pencil size={15} />
+                  Edit / Issue Draft
+                </button>
+                <button
+                  id="detail-delete-draft-btn"
+                  type="button"
+                  onClick={() => setShowDeleteDraftModal(true)}
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-[13px] font-semibold hover:bg-[#FEE2E2] transition-colors"
+                >
+                  <Trash2 size={15} />
+                  Delete Draft
+                </button>
+              </>
             )}
             {canOpenPayment && (
               <button
@@ -185,13 +239,23 @@ export default function InvoiceDetailPage() {
               </button>
             )}
             <button
+              id="detail-download-pdf-btn"
+              type="button"
+              disabled={downloadingPdf}
+              onClick={handleDownloadPdf}
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[#009898] hover:bg-[#007e7e] text-white text-[13px] font-semibold shadow-sm disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            >
+              {downloadingPdf ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
+              {downloadingPdf ? 'Generating PDF…' : 'Download PDF'}
+            </button>
+            <button
               id="detail-print-pdf-btn"
               type="button"
               onClick={() => window.print()}
               className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-white border border-[#E5E7EB] text-[#002848] text-[13px] font-semibold hover:bg-[#F8FAFC] transition-colors"
             >
               <Printer size={15} />
-              Print / Save PDF
+              Print A4
             </button>
             {invoice.status === 'issued' && canCancel && (
               <button
@@ -213,6 +277,27 @@ export default function InvoiceDetailPage() {
           </div>
         )}
       </div>
+
+      {/* Action Error Alert */}
+      {actionError && (
+        <div
+          role="alert"
+          className="no-print flex items-center justify-between gap-2 bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] rounded-[14px] px-4 py-3 text-[13px] font-semibold"
+        >
+          <div className="flex items-center gap-2">
+            <AlertTriangle size={17} className="shrink-0" />
+            <span>{actionError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            className="p-1"
+            aria-label="Dismiss error"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
 
       {/* Toast */}
       {toast && (
@@ -245,7 +330,7 @@ export default function InvoiceDetailPage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div className="invoice-print-grid grid grid-cols-1 xl:grid-cols-12 gap-5 items-start print:block">
           {/* Canonical A4 Sheet (Print Target) */}
           <div className="xl:col-span-8 invoice-print-shell">
             <div className="no-print mb-2 flex items-center justify-between text-[12px] text-[#64748B]">
@@ -429,6 +514,51 @@ export default function InvoiceDetailPage() {
         onClose={() => setShowCancelModal(false)}
         onCancelled={handleInvoiceCancelled}
       />
+
+      {/* Delete Draft Confirmation Modal */}
+      {showDeleteDraftModal && invoice?.status === 'draft' && (
+        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
+          <div className="bg-white rounded-[20px] border border-[#E5E7EB] shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-[12px] bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center text-[#DC2626] shrink-0">
+                <Trash2 size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-[17px] font-heading font-bold text-[#002848]">
+                  Delete Draft Invoice?
+                </h2>
+                <p className="text-[13px] text-[#64748B] mt-1 leading-relaxed">
+                  This will permanently remove the draft for{' '}
+                  <span className="font-semibold text-[#111827]">
+                    {invoice.customer_name || 'Walk-in Customer'}
+                  </span>{' '}
+                  ({fmt(invoice.total_amount)}). No stock was deducted for this draft.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                disabled={deletingDraft}
+                onClick={() => setShowDeleteDraftModal(false)}
+                className="min-h-[40px] px-4 py-2 rounded-[12px] border border-[#E5E7EB] text-[#475569] text-[13px] font-semibold hover:bg-[#F8FAFC] disabled:opacity-50"
+              >
+                Keep Draft
+              </button>
+              <button
+                id="confirm-delete-draft-btn"
+                type="button"
+                disabled={deletingDraft}
+                onClick={handleDeleteDraft}
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[13px] font-semibold disabled:opacity-60"
+              >
+                {deletingDraft ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
+                {deletingDraft ? 'Deleting…' : 'Delete Draft'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
