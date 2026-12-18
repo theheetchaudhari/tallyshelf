@@ -11,6 +11,7 @@
   },
   "license": "ISC",
   "dependencies": {
+    "@cedar-policy/cedar-wasm": "^4.16.0",
     "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
@@ -23,6 +24,8 @@
     "@vitejs/plugin-react": "^6.3.1",
     "supabase": "^3.7.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vite-plugin-top-level-await": "^1.6.0",
+    "vite-plugin-wasm": "^3.6.0"
   }
 }
