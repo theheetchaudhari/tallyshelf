@@ -66,7 +66,7 @@ export default function LoginPage() {
           className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#CBD5E1] hover:text-white transition-colors"
         >
           <ArrowLeft size={15} />
-          Back to Talley Shelf
+          Back to TallyShelf
         </Link>
         <div className="bg-white rounded-[24px] shadow-2xl overflow-hidden border border-[#E5E7EB]/20">
           {/* Header */}
@@ -74,13 +74,13 @@ export default function LoginPage() {
             <div className="w-12 h-12 rounded-[14px] bg-white border border-white/20 flex items-center justify-center shadow-md overflow-hidden">
               <img
                 src="/logo.svg"
-                alt="Talley Shelf logo"
+                alt="TallyShelf logo"
                 className="w-full h-full object-contain scale-125"
               />
             </div>
             <div>
               <h1 className="text-[22px] font-bold text-white leading-tight">
-                Sign in to Talley Shelf
+                Sign in to TallyShelf
               </h1>
               <p className="text-[13px] text-[#CBD5E1] mt-1">
                 Multi-business inventory &amp; invoicing workspace
@@ -180,7 +180,7 @@ export default function LoginPage() {
 
             <div className="mt-6 pt-5 border-t border-[#E5E7EB] text-center">
               <p className="text-[13px] text-[#64748B]">
-                New to Talley Shelf?{' '}
+                New to TallyShelf?{' '}
                 <Link
                   to="/signup"
                   className="font-semibold text-[#009898] hover:text-[#008080]"

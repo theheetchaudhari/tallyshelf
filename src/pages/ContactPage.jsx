@@ -36,7 +36,7 @@ export default function ContactPage() {
               Contact
             </p>
             <h1 className="mt-2 font-heading text-[34px] sm:text-[42px] font-bold text-[#002848] leading-tight">
-              Get in touch with Talley Shelf
+              Get in touch with TallyShelf
             </h1>
             <p className="mt-3 text-[16px] text-[#475569] leading-relaxed">
               Questions about setting up your business workspace, inventory workflows, or invoice customization? Reach out below.
@@ -46,7 +46,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Contact Channels / Placeholders */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white rounded-[18px] border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+              <div className="bg-[#F6F3EA] rounded-[18px] border border-[#D1C9B6] p-6 shadow-xs space-y-4">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#C26700]">
                   Placeholder — Owner Details Pending
                 </p>
@@ -103,7 +103,7 @@ export default function ContactPage() {
             </div>
 
             {/* Inquiry Form */}
-            <div className="lg:col-span-7 bg-white rounded-[20px] border border-[#E2E8F0] p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-7 bg-[#F6F3EA] rounded-[20px] border border-[#D1C9B6] p-6 sm:p-8 shadow-sm">
               {submitted ? (
                 <div className="py-8 text-center space-y-3">
                   <div className="w-12 h-12 rounded-[14px] bg-[#DCFCE7] border border-[#BBF7D0] text-[#16A34A] flex items-center justify-center mx-auto">

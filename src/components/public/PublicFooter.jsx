@@ -28,7 +28,7 @@ export default function PublicFooter() {
               <BrandLogo size="md" dark subtitle="Inventory & Invoicing Suite" />
             </Link>
             <p className="text-[14px] text-[#CBD5E1] leading-relaxed max-w-[400px]">
-              Talley Shelf brings inventory, stock tracking, customer management and
+              TallyShelf brings inventory, stock tracking, customer management and
               professional invoicing together, so you can spend less time managing
               records and more time running your business.
             </p>
@@ -131,7 +131,7 @@ export default function PublicFooter() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[12px] text-[#94A3B8]">
-          <p>© {new Date().getFullYear()} Talley Shelf. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} TallyShelf. All rights reserved.</p>
           <p>Your stock. Your sales. Your business — all in one place.</p>
         </div>
       </div>

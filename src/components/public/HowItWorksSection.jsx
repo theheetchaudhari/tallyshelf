@@ -45,7 +45,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="py-16 sm:py-24 bg-white border-t border-[#E2E8F0] scroll-mt-24"
+      className="py-16 sm:py-24 bg-[#DFD9C8] border-t border-[#CCC4B0] scroll-mt-24"
     >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
         <motion.div
@@ -88,8 +88,8 @@ export default function HowItWorksSection() {
                   }}
                   className={`cursor-pointer rounded-[18px] border p-5 sm:p-6 transition-all duration-300 ${
                     isActive
-                      ? 'bg-[#F8FAFC] border-[#009898] shadow-[0_12px_30px_rgba(0,152,152,0.10)]'
-                      : 'bg-white border-[#E5E7EB] hover:border-[#CBD5E1]'
+                      ? 'bg-[#FCFBF7] border-[#009898] shadow-[0_12px_30px_rgba(0,152,152,0.10)]'
+                      : 'bg-[#F6F3EA] border-[#D1C9B6] hover:border-[#BEB39B]'
                   }`}
                 >
                   <div className="flex items-start gap-4">
@@ -142,7 +142,7 @@ export default function HowItWorksSection() {
 
           {/* Right: Sticky Visual Preview Stage */}
           <div className="lg:col-span-7 lg:sticky lg:top-28">
-            <div className="rounded-[22px] border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_20px_50px_rgba(0,40,72,0.08)] overflow-hidden">
+            <div className="rounded-[22px] border border-[#CCC4B0] bg-[#EFECE2] shadow-[0_20px_50px_rgba(0,40,72,0.09)] overflow-hidden">
               <div className="px-5 py-3.5 bg-[#002848] text-white flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="text-[11px] font-bold uppercase tracking-widest text-[#00D4D4]">

@@ -40,7 +40,7 @@ export const DEMO_SETTINGS = {
   tax_enabled: true,
   tax_label: 'GST',
   default_tax_rate: 18,
-  default_footer: 'Sample invoice generated inside the Talley Shelf interactive demo.',
+  default_footer: 'Sample invoice generated inside the TallyShelf interactive demo.',
   default_terms: 'Sample terms: Payment due within 14 days. Goods remain demo fixtures.',
   bank_name: 'Sample Commercial Bank',
   bank_account_number: '0000-SAMPLE-1042',

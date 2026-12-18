@@ -85,8 +85,8 @@ export default function PublicNavbar() {
         <div
           className={`pointer-events-auto max-w-[1220px] mx-auto rounded-[18px] border transition-all duration-300 ${
             scrolled
-              ? 'bg-white/95 backdrop-blur-md border-[#E2E8F0] shadow-[0_12px_36px_rgba(0,40,72,0.08)]'
-              : 'bg-white/88 backdrop-blur-md border-[#E2E8F0]/80 shadow-[0_6px_24px_rgba(0,40,72,0.05)]'
+              ? 'bg-[#F6F3EA]/95 backdrop-blur-md border-[#D1C9B6] shadow-[0_12px_36px_rgba(0,40,72,0.09)]'
+              : 'bg-[#F6F3EA]/90 backdrop-blur-md border-[#D1C9B6]/85 shadow-[0_6px_24px_rgba(0,40,72,0.06)]'
           }`}
         >
           <div className="h-[64px] px-4 sm:px-5 flex items-center justify-between gap-4">
@@ -95,7 +95,7 @@ export default function PublicNavbar() {
               to="/"
               onClick={(e) => handleNavClick(e, { to: '/', sectionId: null })}
               className="rounded-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009898]"
-              aria-label="Talley Shelf Home"
+              aria-label="TallyShelf Home"
             >
               <BrandLogo size="md" />
             </Link>
@@ -115,7 +115,7 @@ export default function PublicNavbar() {
                     className={`px-3.5 py-2 rounded-[11px] text-[14px] font-semibold transition-colors duration-200 ${
                       active
                         ? 'bg-[#E6F7F7] text-[#007A7A]'
-                        : 'text-[#475569] hover:text-[#002848] hover:bg-[#F1F5F9]/80'
+                        : 'text-[#475569] hover:text-[#002848] hover:bg-[#E8E3D4]/80'
                     }`}
                   >
                     {item.label}
@@ -128,7 +128,7 @@ export default function PublicNavbar() {
             <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               <Link
                 to="/login"
-                className="px-4 py-2 rounded-[11px] text-[14px] font-semibold text-[#002848] hover:bg-[#F1F5F9] transition-colors"
+                className="px-4 py-2 rounded-[11px] text-[14px] font-semibold text-[#002848] hover:bg-[#E8E3D4] transition-colors"
               >
                 Login
               </Link>
@@ -158,7 +158,7 @@ export default function PublicNavbar() {
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="public-mobile-drawer"
-                className="p-2 rounded-[11px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#002848] hover:bg-[#F1F5F9] transition-colors"
+                className="p-2 rounded-[11px] border border-[#D1C9B6] bg-[#EDE9DC] text-[#002848] hover:bg-[#E2DCCB] transition-colors"
               >
                 <Menu size={20} />
               </button>
@@ -186,7 +186,7 @@ export default function PublicNavbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-              className="relative w-full max-w-[330px] h-full bg-white shadow-2xl border-l border-[#E2E8F0] flex flex-col z-10"
+              className="relative w-full max-w-[330px] h-full bg-[#F6F3EA] shadow-2xl border-l border-[#D1C9B6] flex flex-col z-10"
               aria-label="Mobile navigation drawer"
             >
               <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
@@ -215,7 +215,7 @@ export default function PublicNavbar() {
                       className={`flex items-center justify-between px-3.5 py-3 rounded-[12px] text-[15px] font-semibold transition-colors ${
                         active
                           ? 'bg-[#E6F7F7] text-[#007A7A]'
-                          : 'text-[#002848] hover:bg-[#F8FAFC]'
+                          : 'text-[#002848] hover:bg-[#E8E3D4]'
                       }`}
                     >
                       <span>{item.label}</span>
@@ -234,20 +234,20 @@ export default function PublicNavbar() {
                   </p>
                   <Link
                     to="/about"
-                    className="block px-3.5 py-2.5 rounded-[12px] text-[14px] font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#002848]"
+                    className="block px-3.5 py-2.5 rounded-[12px] text-[14px] font-semibold text-[#475569] hover:bg-[#E8E3D4] hover:text-[#002848]"
                   >
                     About
                   </Link>
                   <Link
                     to="/contact"
-                    className="block px-3.5 py-2.5 rounded-[12px] text-[14px] font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#002848]"
+                    className="block px-3.5 py-2.5 rounded-[12px] text-[14px] font-semibold text-[#475569] hover:bg-[#E8E3D4] hover:text-[#002848]"
                   >
                     Contact
                   </Link>
                 </div>
               </nav>
 
-              <div className="p-4 border-t border-[#E5E7EB] bg-[#F8FAFC] space-y-2.5">
+              <div className="p-4 border-t border-[#D1C9B6] bg-[#E8E3D4] space-y-2.5">
                 <Link
                   to="/login"
                   className="flex items-center justify-center w-full h-[44px] rounded-[12px] border border-[#CBD5E1] bg-white text-[#002848] text-[14px] font-semibold hover:bg-[#F1F5F9] transition-colors"

@@ -4,7 +4,7 @@ import { ArrowRight, PlayCircle } from 'lucide-react';
 
 export default function ClosingCtaSection() {
   return (
-    <section className="py-16 sm:py-24 bg-[#F8FAFC]">
+    <section className="py-16 sm:py-24 bg-[#E8E3D4]">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

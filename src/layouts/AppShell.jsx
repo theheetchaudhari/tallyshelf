@@ -125,13 +125,13 @@ function SidebarContent({ onNavigate }) {
             <div className="w-9 h-9 rounded-[10px] bg-white border border-white/20 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
               <img
                 src="/logo.svg"
-                alt="Talley Shelf logo"
+                alt="TallyShelf logo"
                 className="w-full h-full object-contain scale-125"
               />
             </div>
             <div className="min-w-0">
               <p className="text-[14px] font-bold text-white leading-tight truncate">
-                Talley Shelf
+                TallyShelf
               </p>
               <p className="text-[11px] text-[#94A3B8] leading-tight mt-0.5 truncate">
                 {activeBusiness?.name || 'Operations Suite'}

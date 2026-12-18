@@ -94,7 +94,7 @@ export default function ProductShowcase() {
   const fmt = (val) => formatMoney(val, 'INR', 'en-IN');
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-y border-[#E2E8F0]">
+    <section className="py-16 sm:py-24 bg-[#DFD9C8] border-y border-[#CCC4B0]">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -104,13 +104,13 @@ export default function ProductShowcase() {
           className="max-w-[680px]"
         >
           <p className="text-[12px] font-semibold uppercase tracking-widest text-[#009898]">
-            Inside Talley Shelf
+            Inside TallyShelf
           </p>
           <h2 className="mt-2 font-heading text-[28px] sm:text-[36px] font-bold text-[#002848] leading-tight">
             Built like the workspace your team uses every day
           </h2>
           <p className="mt-3 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
-            Explore the actual modules inside Talley Shelf using sample data from Greenfield Supplies.
+            Explore the actual modules inside TallyShelf using sample data from Greenfield Supplies.
           </p>
         </motion.div>
 
@@ -131,7 +131,7 @@ export default function ProductShowcase() {
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-[12px] text-[13px] sm:text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  active ? 'text-white' : 'text-[#475569] hover:text-[#002848] hover:bg-[#F1F5F9]'
+                  active ? 'text-white' : 'text-[#475569] hover:text-[#002848] hover:bg-[#D4CCB8]'
                 }`}
               >
                 {active && (
@@ -154,7 +154,7 @@ export default function ProductShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 rounded-[22px] border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_20px_50px_rgba(0,40,72,0.08)] overflow-hidden"
+          className="mt-5 rounded-[22px] border border-[#CCC4B0] bg-[#EFECE2] shadow-[0_20px_50px_rgba(0,40,72,0.09)] overflow-hidden"
         >
           {/* Window Bar */}
           <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">

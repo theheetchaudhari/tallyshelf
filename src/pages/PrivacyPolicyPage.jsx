@@ -5,7 +5,7 @@ export default function PrivacyPolicyPage() {
     <PublicLayout>
       <section className="py-14 sm:py-20">
         <div className="max-w-[820px] mx-auto px-4 sm:px-6">
-          <div className="bg-white rounded-[22px] border border-[#E2E8F0] p-7 sm:p-10 shadow-xs space-y-8">
+          <div className="bg-[#F6F3EA] rounded-[22px] border border-[#D1C9B6] p-7 sm:p-10 shadow-xs space-y-8">
             <div className="border-b border-[#E5E7EB] pb-6">
               <p className="text-[12px] font-semibold uppercase tracking-widest text-[#009898]">
                 Legal
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="rounded-[14px] border border-dashed border-[#FED7AA] bg-[#FFF4E5]/60 p-4 text-[13px] text-[#9A4D00]">
-              <strong>Owner Review Notice:</strong> This policy template reflects how the Talley Shelf application operates technically. Legal entity details, contact email, retention periods, and regional compliance notices marked in brackets must be reviewed and completed by the owner before launch.
+              <strong>Owner Review Notice:</strong> This policy template reflects how the TallyShelf application operates technically. Legal entity details, contact email, retention periods, and regional compliance notices marked in brackets must be reviewed and completed by the owner before launch.
             </div>
 
             <div className="space-y-6 text-[14px] sm:text-[15px] text-[#334155] leading-relaxed">
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
                   1. Data Controller Information
                 </h2>
                 <p>
-                  Talley Shelf is operated by [Placeholder: Legal Entity / Business Name], located at [Placeholder: Registered Address]. For privacy inquiries, contact [Placeholder: Privacy Contact Email].
+                  TallyShelf is operated by [Placeholder: Legal Entity / Business Name], located at [Placeholder: Registered Address]. For privacy inquiries, contact [Placeholder: Privacy Contact Email].
                 </p>
               </section>
 
@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
                   2. Information Processed in Authenticated Workspaces
                 </h2>
                 <p>
-                  When you register for an account and create a workspace, Talley Shelf stores the information you submit to operate your business workspace, including account profile details (name, email), business settings, product catalogs, stock movement records, customer directory entries, invoice records, and uploaded invoice design assets.
+                  When you register for an account and create a workspace, TallyShelf stores the information you submit to operate your business workspace, including account profile details (name, email), business settings, product catalogs, stock movement records, customer directory entries, invoice records, and uploaded invoice design assets.
                 </p>
               </section>
 

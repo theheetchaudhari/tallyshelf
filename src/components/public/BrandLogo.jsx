@@ -1,5 +1,5 @@
 /**
- * Official Talley Shelf brand mark rendering the repository's existing logo asset
+ * Official TallyShelf brand mark rendering the repository's existing logo asset
  * from `public/logo.svg` without modification or substitution.
  */
 export default function BrandLogo({
@@ -30,7 +30,7 @@ export default function BrandLogo({
       >
         <img
           src="/logo.svg"
-          alt="Talley Shelf logo"
+          alt="TallyShelf logo"
           className="w-full h-full object-contain scale-125"
         />
       </span>
@@ -41,7 +41,7 @@ export default function BrandLogo({
               titleSizes[size] || titleSizes.md
             } ${dark ? 'text-white' : 'text-[#002848]'}`}
           >
-            Talley Shelf
+            TallyShelf
           </span>
           {subtitle && (
             <span

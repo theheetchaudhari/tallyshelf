@@ -5,7 +5,7 @@ export default function TermsOfServicePage() {
     <PublicLayout>
       <section className="py-14 sm:py-20">
         <div className="max-w-[820px] mx-auto px-4 sm:px-6">
-          <div className="bg-white rounded-[22px] border border-[#E2E8F0] p-7 sm:p-10 shadow-xs space-y-8">
+          <div className="bg-[#F6F3EA] rounded-[22px] border border-[#D1C9B6] p-7 sm:p-10 shadow-xs space-y-8">
             <div className="border-b border-[#E5E7EB] pb-6">
               <p className="text-[12px] font-semibold uppercase tracking-widest text-[#009898]">
                 Legal
@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
                   1. Overview of Service
                 </h2>
                 <p>
-                  Talley Shelf provides software tools for managing product catalogs, inventory balances, stock history, customer directories, and invoice generation. These Terms govern access to the website, public demo, and authenticated application operated by [Placeholder: Legal Entity Name].
+                  TallyShelf provides software tools for managing product catalogs, inventory balances, stock history, customer directories, and invoice generation. These Terms govern access to the website, public demo, and authenticated application operated by [Placeholder: Legal Entity Name].
                 </p>
               </section>
 

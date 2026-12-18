@@ -113,20 +113,20 @@ export default function SignupPage() {
           className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#CBD5E1] hover:text-white transition-colors"
         >
           <ArrowLeft size={15} />
-          Back to Talley Shelf
+          Back to TallyShelf
         </Link>
         <div className="bg-white rounded-[24px] shadow-2xl overflow-hidden border border-[#E5E7EB]/20">
           <div className="bg-[#002848] px-8 py-7 border-b border-[#0A385E] flex flex-col items-center text-center gap-3">
             <div className="w-12 h-12 rounded-[14px] bg-white border border-white/20 flex items-center justify-center shadow-md overflow-hidden">
               <img
                 src="/logo.svg"
-                alt="Talley Shelf logo"
+                alt="TallyShelf logo"
                 className="w-full h-full object-contain scale-125"
               />
             </div>
             <div>
               <h1 className="text-[22px] font-bold text-white leading-tight">
-                Create your Talley Shelf account
+                Create your TallyShelf account
               </h1>
               <p className="text-[13px] text-[#CBD5E1] mt-1">
                 Set up your profile and launch your first business workspace

@@ -88,7 +88,7 @@ export default function OnboardingWorkspacePage() {
           </div>
           <div>
             <p className="text-[14px] font-bold text-[#002848] leading-tight">
-              Talley Shelf
+              TallyShelf
             </p>
             <p className="text-[11px] text-[#64748B] leading-tight">
               Workspace Setup

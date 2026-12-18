@@ -98,7 +98,7 @@ export default function ProtectedRoute({
           <Loader2 size={22} className="animate-spin text-white" />
         </div>
         <p className="text-[14px] font-medium text-[#002848]">
-          Loading Talley Shelf…
+          Loading TallyShelf…
         </p>
       </div>
     );

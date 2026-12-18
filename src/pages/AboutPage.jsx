@@ -49,13 +49,13 @@ export default function AboutPage() {
             className="space-y-4"
           >
             <p className="text-[12px] font-semibold uppercase tracking-widest text-[#009898]">
-              About Talley Shelf
+              About TallyShelf
             </p>
             <h1 className="font-heading text-[34px] sm:text-[44px] font-bold text-[#002848] leading-[1.12]">
               You run the business. We keep it in order.
             </h1>
             <p className="text-[16px] sm:text-[18px] text-[#475569] leading-relaxed">
-              Talley Shelf brings inventory, stock tracking, customer management and
+              TallyShelf brings inventory, stock tracking, customer management and
               professional invoicing together, so you can spend less time managing
               records and more time running your business.
             </p>
@@ -67,7 +67,7 @@ export default function AboutPage() {
               return (
                 <div
                   key={v.title}
-                  className="bg-white rounded-[18px] border border-[#E2E8F0] p-6 shadow-xs space-y-2.5"
+                  className="bg-[#F6F3EA] rounded-[18px] border border-[#D1C9B6] p-6 shadow-xs space-y-2.5"
                 >
                   <div className="w-10 h-10 rounded-[12px] bg-[#E6F7F7] text-[#009898] flex items-center justify-center">
                     <Icon size={20} />
@@ -83,7 +83,7 @@ export default function AboutPage() {
             })}
           </div>
 
-          <div className="rounded-[18px] border border-dashed border-[#CBD5E1] bg-white p-6 space-y-2">
+          <div className="rounded-[18px] border border-dashed border-[#C4B9A2] bg-[#F6F3EA] p-6 space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#C26700]">
               Placeholder — Owner Review Required
             </p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <div className="rounded-[20px] bg-[#002848] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
               <h2 className="font-heading text-[22px] font-bold">
-                See how Talley Shelf fits your workflow
+                See how TallyShelf fits your workflow
               </h2>
               <p className="text-[14px] text-[#CBD5E1] mt-1">
                 Explore the Greenfield Supplies demo or create a workspace.

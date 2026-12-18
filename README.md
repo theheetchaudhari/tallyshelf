@@ -1,4 +1,4 @@
-# Talley Shelf
+# TallyShelf
 
 Inventory and invoice management platform for small businesses, retailers, traders, and growing enterprises.
 

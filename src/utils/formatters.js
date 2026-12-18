@@ -1,5 +1,5 @@
 /**
- * Shared formatting and error-mapping utilities for Talley Shelf.
+ * Shared formatting and error-mapping utilities for TallyShelf.
  */
 
 export function formatCurrency(amount, currencyCode = 'INR', locale = 'en-IN') {
