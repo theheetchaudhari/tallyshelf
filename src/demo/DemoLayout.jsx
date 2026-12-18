@@ -12,6 +12,7 @@ import {
   Menu,
   Palette,
   RotateCcw,
+  ShieldCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -25,9 +26,11 @@ const DEMO_NAV_ITEMS = [
   { label: 'Customers', to: '/demo/customers', icon: Users },
   { label: 'Invoices', to: '/demo/invoices', icon: FileText },
   { label: 'Design Studio', to: '/demo/design-studio', icon: Palette },
+  { label: 'Authorization', to: '/demo/authorization', icon: ShieldCheck },
 ];
 
 const DEMO_TITLES = [
+  { prefix: '/demo/authorization', title: 'Cedar Authorization Playground' },
   { prefix: '/demo/design-studio', title: 'Invoice Design Studio' },
   { prefix: '/demo/invoices/', title: 'Invoice Details' },
   { prefix: '/demo/invoices', title: 'Invoices' },

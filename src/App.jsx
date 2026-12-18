@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './contexts/AuthContext';
@@ -18,6 +18,7 @@ import DemoCustomersPage from './demo/pages/DemoCustomersPage';
 import DemoInvoicesPage from './demo/pages/DemoInvoicesPage';
 import DemoInvoiceDetailPage from './demo/pages/DemoInvoiceDetailPage';
 import DemoDesignStudioPage from './demo/pages/DemoDesignStudioPage';
+const DemoAuthorizationPage = lazy(() => import('./demo/pages/DemoAuthorizationPage'));
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import OnboardingWorkspacePage from './pages/OnboardingWorkspacePage';
@@ -70,6 +71,20 @@ export default function App() {
                 <Route path="invoices" element={<DemoInvoicesPage />} />
                 <Route path="invoices/:id" element={<DemoInvoiceDetailPage />} />
                 <Route path="design-studio" element={<DemoDesignStudioPage />} />
+                <Route
+                  path="authorization"
+                  element={
+                    <Suspense
+                      fallback={
+                        <div className="py-12 text-center text-[13px] text-[#64748B]">
+                          Loading Cedar Authorization Playground…
+                        </div>
+                      }
+                    >
+                      <DemoAuthorizationPage />
+                    </Suspense>
+                  }
+                />
               </Route>
 
               {/* Auth Routes */}
