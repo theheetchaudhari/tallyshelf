@@ -14,6 +14,7 @@
     <img src="https://img.shields.io/badge/Tailwind_CSS-4.3.5-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.5" />
     <img src="https://img.shields.io/badge/Supabase-PostgreSQL_17-3ECF8E?logo=supabase&logoColor=white" alt="Supabase PostgreSQL 17" />
     <img src="https://img.shields.io/badge/AWS_Cedar_WASM-4.16.0-FF9900?logo=amazonaws&logoColor=white" alt="AWS Cedar WASM 4.16.0" />
+    <img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="License Apache 2.0" />
   </p>
 </div>
 
@@ -490,7 +491,9 @@ Planned enhancements noted in [`docs/DEVELOPMENT_PLAN.md`](./docs/DEVELOPMENT_PL
 
 ## License
 
-No `LICENSE` file is currently present in this repository. While [`package.json`](./package.json) lists `"license": "ISC"`, a dedicated `LICENSE` file has not yet been added to formally establish the repository's licensing terms.
+This project is licensed under the **Apache License 2.0**. See the [LICENSE](./LICENSE) file for the full license text.
+
+You may use, modify, and redistribute this software subject to the terms and conditions of the Apache License 2.0.
 
 ---
 
